@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: meditation-studio-api
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: claude-opus-4-6
